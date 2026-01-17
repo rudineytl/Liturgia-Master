@@ -1,11 +1,11 @@
 
 import { createClient } from '@supabase/supabase-js';
 
-// As chaves são injetadas ou lidas diretamente para garantir que o erro "supabaseUrl is required" não ocorra
-const supabaseUrl = (process.env as any).SUPABASE_URL || 'https://lmvmloylcdrklmfcwlci.supabase.co';
-const supabaseAnonKey = (process.env as any).SUPABASE_ANON_KEY || 'sb_publishable_RcRzn3g4oMV999oLjlNa4Q_3iDQrRXQ';
+// No ambiente Vercel/GitHub, essas variáveis devem ser configuradas nas "Environment Variables" do projeto
+const supabaseUrl = process.env.SUPABASE_URL || '';
+const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || '';
 
-// Validação rigorosa das chaves
+// Validação de configuração
 export const isSupabaseConfigured = 
   Boolean(supabaseUrl) && 
   Boolean(supabaseAnonKey) && 
@@ -17,5 +17,5 @@ export const supabase = isSupabaseConfigured
   : null as any;
 
 if (!isSupabaseConfigured) {
-  console.error("ERRO: Supabase não configurado corretamente. Verifique URL e Chave Anon.");
+  console.warn("Supabase não configurado. Certifique-se de definir SUPABASE_URL e SUPABASE_ANON_KEY nas configurações da Vercel.");
 }

@@ -10,7 +10,9 @@ interface SettingsProps {
   settings: GlobalSettings;
   setSettings: (s: GlobalSettings) => void;
   library: PrayerOption[];
-  setLibrary: (l: PrayerOption[]) => void;
+  // Fix: changed from (l: PrayerOption[]) => void to React.Dispatch<React.SetStateAction<PrayerOption[]>>
+  // to correctly handle functional state updates (prev => ...) used in the savePrayer method.
+  setLibrary: React.Dispatch<React.SetStateAction<PrayerOption[]>>;
 }
 
 const Settings: React.FC<SettingsProps> = ({ settings, setSettings, library, setLibrary }) => {
@@ -70,6 +72,7 @@ const Settings: React.FC<SettingsProps> = ({ settings, setSettings, library, set
         setLibrary(library.map(p => p.id === editingId ? updatedEntry : p));
         setEditingId(null);
       } else {
+        // The fix above allows using functional update syntax here
         setLibrary(prev => [updatedEntry, ...prev]);
       }
       

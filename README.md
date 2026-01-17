@@ -1,20 +1,34 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# ✝️ Liturgia Master
 
-This contains everything you need to run your app locally.
+Sistema elegante e moderno para padres e ministros organizarem o repertório de missas com base na liturgia diária da CNBB.
 
-View your app in AI Studio: https://ai.studio/apps/drive/1b3LtiX27z64R0C0wIc7Ig3dlvBX70JtY
+## 🚀 Como subir para o GitHub e Vercel
 
-## Run Locally
+1. **GitHub**:
+   - Crie um novo repositório no seu GitHub chamado `liturgia-master`.
+   - Inicialize o git localmente: `git init`.
+   - Adicione os arquivos: `git add .`.
+   - Faça o commit: `git commit -m "Initial commit"`.
+   - Conecte ao seu repositório: `git remote add origin https://github.com/SEU_USUARIO/liturgia-master.git`.
+   - Envie os arquivos: `git push -u origin main`.
 
-**Prerequisites:**  Node.js
+2. **Vercel**:
+   - Faça login na [Vercel](https://vercel.com).
+   - Clique em **"Add New" > "Project"**.
+   - Importe o repositório `liturgia-master`.
+   - Em **Environment Variables**, adicione as seguintes chaves:
+     - `API_KEY`: Sua chave do Google Gemini (obtenha em [ai.google.dev](https://ai.google.dev)).
+     - `SUPABASE_URL`: A URL do seu projeto Supabase.
+     - `SUPABASE_ANON_KEY`: A chave anônima (anon/public) do seu Supabase.
+   - Clique em **Deploy**.
 
+## 🛠 Funcionalidades
+- ✨ Sincronização inteligente com Liturgia Diária (Gemini AI).
+- 📚 Biblioteca de orações personalizada por tempo litúrgico.
+- 📱 Modo Leitor adaptável com controle de tamanho de fonte e tema.
+- 💾 Exportação Offline para HTML.
+- ☁️ Sincronização em nuvem via Supabase.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+---
+Desenvolvido para facilitar o serviço do altar.
